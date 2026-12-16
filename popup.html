@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Twitch Auto Opener</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <img src="icons/icon.svg" alt="" class="logo" />
+        <div>
+          <h1>Twitch Auto Opener</h1>
+          <p class="subtitle">Verifica a cada 1 minuto</p>
+        </div>
+      </div>
+
+      <label class="switch" title="Ativar ou pausar verificação automática">
+        <input type="checkbox" id="toggle-enabled" />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <form id="add-form" class="add-form">
+      <input
+        type="text"
+        id="streamer-input"
+        placeholder="Ex: gaules ou twitch.tv/gaules"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <button type="submit" id="add-btn">Adicionar</button>
+    </form>
+
+    <div id="feedback" class="feedback" aria-live="polite"></div>
+
+    <section class="list-section">
+      <div class="list-header">
+        <span>Streamers (<span id="count">0</span>)</span>
+        <label class="notify-label">
+          <input type="checkbox" id="toggle-notify" />
+          <span>Notificar</span>
+        </label>
+      </div>
+
+      <ul id="streamer-list" class="streamer-list"></ul>
+      <p id="empty-state" class="empty-state">
+        Nenhum streamer adicionado ainda. Adicione um canal acima para monitorar.
+      </p>
+    </section>
+
+    <footer class="footer">
+      <button type="button" id="check-now-btn" class="secondary-btn">
+        Verificar agora
+      </button>
+      <span id="status-text" class="status-text">Pronto</span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
